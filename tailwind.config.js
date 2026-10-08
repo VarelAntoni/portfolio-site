@@ -1,40 +1,42 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+  darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'Courier New', 'monospace'],
+      },
       colors: {
-        bg: {
-          950: "#050707",
-          900: "#070A0A",
-          850: "#0A0F0F",
+        paper: {
+          DEFAULT: "var(--color-paper)",
+          subtle: "var(--color-paper-subtle)",
+          card: "var(--color-paper-card)",
         },
-        surface: {
-          1: "rgba(255,255,255,0.04)",
-          2: "rgba(255,255,255,0.06)",
-          3: "rgba(255,255,255,0.08)",
+        ink: {
+          DEFAULT: "var(--color-ink)",
+          muted: "var(--color-ink-muted)",
+          faint: "var(--color-ink-faint)",
         },
-        stroke: {
-          1: "rgba(255,255,255,0.08)",
-          2: "rgba(255,255,255,0.12)",
-        },
-        text: {
-          1: "rgba(255,255,255,0.92)",
-          2: "rgba(255,255,255,0.74)",
-          3: "rgba(255,255,255,0.58)",
+        rule: {
+          DEFAULT: "var(--color-rule)",
+          dark: "var(--color-rule-dark)",
         },
         accent: {
-          400: "#34d399",
-          500: "#10b981",
-          600: "#059669",
+          DEFAULT: "var(--color-accent)",
+          hover: "var(--color-accent-hover)",
         },
       },
-      boxShadow: {
-        soft: "0 12px 40px rgba(0,0,0,0.45)",
-        lift: "0 18px 60px rgba(0,0,0,0.55)",
+      animation: {
+        'fade-reveal': 'fadeReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
-      borderRadius: {
-        xl2: "1.25rem",
+      keyframes: {
+        fadeReveal: {
+          '0%': { opacity: '0', transform: 'translateY(8px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
       },
     },
   },

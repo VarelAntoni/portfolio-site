@@ -1,254 +1,426 @@
 export const profile = {
   name: "Muhammad Varel Antoni",
-  tagline: "AI/ML Engineer | Ex-Computer Vision Engineer Intern @ CADIT Consultants Asia Pte Ltd | Ex-Data Scientist Intern @ PT Telkom Indonesia | Undergraduate Information Technology Student @ University of Brawijaya",
-  location: "Malang, Indonesia",
+  role: "AI Engineer (Graduate Trainee)",
+  company: "99 Group",
+  positioning: "I build AI systems that move business numbers.",
+  summary:
+    "Information Technology graduate (GPA 3.83, Universitas Brawijaya) and AI Engineer at 99 Group. I design autonomous voice agents, production LLM pipelines, and computer vision systems that deliver verifiable business impact-from 2.9x lead conversion to live factory line validation.",
+  photo: "/assets/profile/me.jpg",
+  location: "Jakarta, Indonesia",
+  timezone: "WIB (UTC+7)",
   email: "varelantoni@gmail.com",
+  phone: "+62 878-3646-6177",
   whatsapp: "6287836466177",
   github: "https://github.com/VarelAntoni",
   linkedin: "https://www.linkedin.com/in/muhammadvarelantoni/",
-  cv: "https://drive.google.com/file/d/1P46aOKx_udWiz87-gBNMYgBLdngjHEQ0/view?usp=drive_link"
+  cv: "https://drive.google.com/file/d/1LVSztlz3LhSBtgvXpi8cjPNdCJvFKKn7/view?usp=sharing",
+  education: {
+    school: "Universitas Brawijaya",
+    degree: "Bachelor of Information Technology",
+    gpa: "3.83 / 4.00",
+    period: "Aug 2022 - Jan 2026"
+  }
 };
 
-export const about = {
-  title: "About Me",
-  paragraphs: [
-    "I’m Muhammad Varel Antoni, an Informatics student at the University of Brawijaya with a strong interest in Data Science and Artificial Intelligence. I enjoy transforming data into meaningful insights and building practical AI solutions that address real-world problems. My experience includes developing end-to-end machine learning pipelines from data preparation and modeling to evaluation and deployment across projects in computer vision and LLM-based applications.",
-    "Beyond modeling, I focus on delivering usable and impactful products by designing clear workflows, ensuring high-quality data, and deploying prototypes using tools such as Streamlit for real-world testing. I am continuously learning and highly motivated to contribute to internship or project opportunities as a Data Scientist, Machine Learning Engineer, or Computer Vision Engineer, collaborating with teams to build reliable, user-centered AI systems."
-  ]
-};
-
-export const experience = [
+export const keyMetrics = [
   {
-    role: "Computer Vision Engineer Intern",
-    org: "CADIT Consultants Asia Pte Ltd",
-    time: "Oct 2025 - Jan 2026",
-    detail:
-      "Assisted in engineering computer vision solutions for safety and assembly monitoring, implementing dynamic ROI logic for precise component validation utilizing YOLO, OpenCV, and Docker.",
-    logoPng: "/assets/company/cadit.png",
-    icons: ["Computer Vision", "PyTorch", "YOLO", "Python", "OpenCV", "Docker"]
+    numeral: "2.9x",
+    label: "Lead conversion to interest vs manual telesales",
+    subtext: "Voice AI Calling • 99 Group"
   },
   {
-    role: "Data Scientist Intern",
-    org: "PT Telkom Indonesia",
-    time: "May 2025 - Aug 2025",
-    detail:
-      "Developed a RAG-based chatbot using internal documentation and built a YOLOv9 model for baby position detection.",
-    logoPng: "/assets/company/telkom.png",
-    icons: ["RAG", "LLM", "FAISS", "Computer Vision", "PyTorch", "YOLO", "Python"]
+    numeral: "+98%",
+    label: "Organic click growth on KPR landing pages",
+    subtext: "AI Content Automation • Rumah123"
   },
   {
-    role: "Machine Learning Engineer Bootcamp Participant",
-    org: "DBS Coding Camp 2025",
-    time: "Feb 2025 - Jun 2025",
-    detail:
-      "Completed hands-on ML/DL training covering recommender systems, time series forecasting, and NLP with transformers. Capstone project: Personal Color Detector.",
-    logoPng: "/assets/company/dbs.png",
-    icons: ["Machine Learning", "Deep Learning", "TensorFlow", "Python"]
+    numeral: "95.68%",
+    label: "Test accuracy in spatio-temporal video classification",
+    subtext: "Skeletal + Optical Flow Pipeline"
   },
   {
-    role: "Data Scientist (Project-Based Internship)",
-    org: "Home Credit Indonesia (Rakamin)",
-    time: "Dec 2024",
-    detail:
-      "End-to-end data science experience including Excel, Big Data, Data Warehousing, and Machine Learning, achieving an average score of 81.",
-    logoPng: "/assets/company/homecredit.png",
-    icons: ["Data Science", "SQL", "Microsoft Excel", "Machine Learning"]
-  },
-  {
-    role: "Machine Learning & AI Bootcamp Participant",
-    org: "DQLab",
-    time: "Sep 2024 - Dec 2024",
-    detail:
-      "Learn about Machine Learning, Deep Learning and deploying a model to a dashboard and be One of the best participant by creating best portfolio.",
-    logoPng: "/assets/company/dqlab.png",
-    icons: ["Python", "Google Colab", "Streamlit", "Machine Learning"]
+    numeral: "3.83",
+    label: "Cumulative GPA out of 4.00",
+    subtext: "Universitas Brawijaya • IT"
   }
 ];
 
-export const projects = [
+export const caseStudies = [
   {
-    title: "Early Detection of Cow Lameness Using Dense Optical Flow and LSTM",
+    id: "01",
+    title: "AI Call Voice Automation",
+    client: "99 Group",
+    clientLogo: "/assets/company/99.png",
+    year: "2026",
+    headlineOutcome: "2.9x higher lead conversion to Interest stage vs manual telesales",
+    metricNumeral: "2.9x",
+    metricLabel: "Interest Stage Conversion",
+    metricContext: "4.35% automated vs 1.52% manual telesales. 2.1x higher conversion to SVS (1.09% vs 0.51%).",
+    problem:
+      "Telesales agents faced high volumes of incoming property leads with uneven responsiveness, resulting in delayed contact, low early engagement, and high cost per qualified lead.",
+    whatIBuilt:
+      "Architected and deployed an autonomous conversational voice calling system using Retell AI, n8n orchestration, and custom LLM prompts. The agent independently dials leads, parses buyer intent in real time, handles questions, and records qualification data directly into the CRM.",
+    result:
+      "Achieved a 2.9x higher conversion rate to the Interest stage (4.35% vs 1.52%) and a 2.1x higher conversion rate to Site Visit Scheduled (1.09% vs 0.51%) compared to the manual telesales team.",
+    stack: ["Python", "Retell AI", "n8n", "LLMs", "Prompt Engineering", "Webhooks", "Go"],
+    thumb: null,
+    link: null
+  },
+  {
+    id: "02",
+    title: "AI Content Generation Engine for Rumah123",
+    client: "99 Group (Rumah123)",
+    clientLogo: "/assets/company/99.png",
+    year: "2026",
+    headlineOutcome: "+98% organic click growth and +87% CTR improvement",
+    metricNumeral: "+98%",
+    metricLabel: "Organic Click Growth",
+    metricContext: "Across a 7 Aug - 3 Sept 2026 evaluation window, alongside an 87% CTR increase.",
+    problem:
+      "Manually scaling high-intent mortgage (KPR) landing pages across hundreds of bank schemes and developer partnerships created a severe content bottleneck and unpredictable SEO quality.",
+    whatIBuilt:
+      "Engineered an automated LLM-driven content generation pipeline equipped with deterministic quality guardrails, programmatic keyword injection, and structural validation to generate production-ready editorial copy.",
+    result:
+      "Drove organic click growth of up to 98% and improved search click-through rate (CTR) by up to 87% across the evaluated production window, eliminating weeks of manual copy backlog.",
+    stack: ["Python", "LLMs", "Prompt Engineering", "SEO Architecture", "n8n", "TypeScript"],
+    thumb: null,
+    link: null
+  },
+  {
+    id: "03",
+    title: "Assembly-Line Real-Time Quality Inspection",
+    client: "CADIT Consultants Asia",
+    clientLogo: "/assets/company/cadit.png",
+    year: "2025-2026",
+    headlineOutcome: "Deployed in live factory production with real-time text extraction",
+    metricNumeral: "100%",
+    metricLabel: "Live Line Deployment",
+    metricContext: "Continuous component validation and OCR on an active manufacturing line.",
+    problem:
+      "Manual visual inspection of assembled components on the factory floor was subject to inspector fatigue, variable lighting, and missed defects in fast-moving line cycles.",
+    whatIBuilt:
+      "Constructed an edge-ready computer vision inspection system integrating custom PyTorch models, dynamic region-of-interest (ROI) logic, and automated OCR text extraction to validate critical component placements instantly.",
+    result:
+      "Deployed and validated the solution directly on an active industrial assembly line, providing reliable pass/fail signals to support automated quality-control decisions with zero line stoppage.",
+    stack: ["Python", "PyTorch", "OpenCV", "CVAT", "GitLab", "Docker"],
+    thumb: null,
+    link: null
+  },
+  {
+    id: "04",
+    title: "Early Detection of Cow Lameness (AI-Based Monitoring)",
+    client: "CADIT Consultants Asia",
+    clientLogo: "/assets/company/cadit.png",
+    year: "2025 - 2026",
+    headlineOutcome: "95.68% accuracy across 4 severity tiers without wearable sensors",
+    metricNumeral: "95.68%",
+    metricLabel: "Test Accuracy",
+    metricContext: "Classifies lameness across 4 severity levels using 40-frame temporal sequences.",
+    problem:
+      "Undetected dairy cattle lameness severely reduces milk yield and animal welfare. Conventional automated methods depend on costly, fragile wearable sensors that stress the animals.",
+    whatIBuilt:
+      "Developed a non-invasive spatio-temporal deep learning pipeline combining YOLOv11 pose estimation to track anatomical joints (hooves, knees), Dense Optical Flow (Farneback) to capture dynamic gait velocities, and a Bidirectional LSTM network over 40-frame sequence windows.",
+    result:
+      "Achieved 95.68% test accuracy across Healthy, Mild, Moderate, and Severe classes, proving the feasibility of continuous smart-farming camera surveillance without wearable hardware.",
+    stack: ["Python", "PyTorch", "YOLOv11", "LSTM", "Optical Flow", "OpenCV"],
     thumb: "/assets/projects/cow_lameness_result.png",
-    category: ["Computer Vision", "Data Science"],
-    desc:
-      "A Spatio-Temporal Deep Learning system combining YOLOv11 Pose Estimation and Dense Optical Flow to detect cow lameness severity.",
-    longDesc:
-      "Developed a non-invasive diagnostic system to classify dairy cow lameness into four severity levels (Healthy, Mild, Moderate, Severe). The pipeline utilizes a hybrid spatio-temporal approach. YOLOv11 Pose Estimation is deployed to perform robust skeletal tracking, precisely locating key anatomical joints (e.g., hooves, knees) to act as spatial filters, isolating relevant body parts from background noise. This anatomical guidance is combined with Dense Optical Flow (Farneback) with custom sensitivity gain to capture dynamic gait features. These fused features are processed by a Bidirectional LSTM network to learn temporal patterns from 40-frame sequences, achieving 95.68% accuracy. This solution enables real-time monitoring for Smart Farming applications.",
+    link: "https://github.com/VarelAntoni/Early-Detection-of-Cow-Lameness"
+  },
+  {
+    id: "05",
+    title: "AI Knowledge Continuity Assistant",
+    client: "Independent / Production Prototype",
+    clientLogo: null,
+    year: "2025",
+    headlineOutcome: "Sub-second contextual candidate Q&A powered by RAG",
+    metricNumeral: "<1s",
+    metricLabel: "Query Response Latency",
+    metricContext: "Real-time semantic vector retrieval over candidate records and portfolio data.",
+    problem:
+      "Recruiters and hiring managers spend hours sifting through static PDF resumes, unable to immediately verify project details, metric context, or technical contributions.",
+    whatIBuilt:
+      "Built an interactive conversational assistant web application deploying a Retrieval-Augmented Generation (RAG) architecture with FAISS vector search, Google Gemini API, and prompt engineering guardrails.",
+    result:
+      "Delivers instant, verifiable candidate background queries with cited source context and low latency, deployed publicly on Streamlit for live recruiter interactions.",
+    stack: ["Python", "LangChain", "Gemini API", "FAISS", "Streamlit", "RAG"],
+    thumb: "/assets/projects/get_to_know.png",
+    link: "https://gettoknowvarel.streamlit.app/"
+  }
+];
+
+export const allProjects = [
+  {
+    title: "Early Detection of Cow Lameness (AI-Based Monitoring)",
+    thumb: "/assets/projects/cow_lameness_result.png",
+    category: "CADIT Consultants Asia • Computer Vision",
+    desc: "Engineered at CADIT Consultants Asia: Spatio-temporal deep learning combining YOLOv11 Pose Estimation and Dense Optical Flow to classify cow lameness severity with 95.68% accuracy.",
     tech: ["Python", "PyTorch", "YOLOv11", "LSTM", "OpenCV", "Optical Flow"],
     demo: "",
     repo: "https://github.com/VarelAntoni/Early-Detection-of-Cow-Lameness"
-},
+  },
   {
-    title: "Facility Maintenance Request Website (CV + LLM)",
+    title: "Facility Maintenance Request Website (AI-Powered)",
     thumb: "/assets/projects/warp.png",
-    category: ["Computer Vision", "LLM", "Product"],
-    desc:
-      "An AI-powered system that detects facility damage using custom-trained YOLOv9 and automatically generates maintenance reports integrated with the Gemini API.",
-    longDesc:
-      "An end-to-end AI system involving custom YOLOv9 training for facility damage detection. Detection results are converted into automated maintenance reports using the Gemini API and deployed as a web application to support the maintenance request workflow.",
-    tech: ["Python", "YOLOv9", "Gemini API", "Streamlit", "Roboflow"],
+    category: "Computer Vision • Gemini API",
+    desc: "AI damage reporting web application where custom-trained YOLOv9 detects facility damage and auto-generates descriptive reports via Google Gemini API.",
+    tech: ["Python", "YOLOv9", "Gemini API", "Streamlit", "Roboflow", "Railway"],
     demo: "https://warp1.up.railway.app/",
     repo: "https://github.com/adhiyasaa/Warp/tree/varel-docker"
   },
   {
-    title: "Get To Know About Varel's Experience",
+    title: "Short-Video Food Recommender System",
+    thumb: "/assets/projects/food_recommender.png",
+    category: "Recommender Systems • Deep Learning",
+    desc: "'For You Page'-style food ordering platform powered by a hybrid recommender system achieving 0.98 AUC and 97% preference prediction accuracy.",
+    tech: ["Python", "Recommender Systems", "Deep Learning", "TensorFlow", "FastAPI"],
+    demo: "https://drive.google.com/file/d/1Y1NsAsONjWcMM15Gwr2Npu6QwilvOBwv/view?usp=sharing",
+    repo: "https://github.com/YusufLeoR/sistem-rekomendasi_mie-ayam-rohimah/tree/main"
+  },
+  {
+    title: "AI Knowledge Continuity Assistant",
     thumb: "/assets/projects/get_to_know.png",
-    category: ["LLM", "RAG"],
-    desc:
-      "An interactive RAG-based virtual assistant that allows recruiters to explore my professional profile through real-time conversations.",
-    longDesc:
-      "Developed an end-to-end chatbot system using LangChain and Google Gemini API. This project implements Retrieval-Augmented Generation (RAG) to extract information from PDF documents, uses FAISS for efficient vector search, and applies prompt engineering to ensure accurate and professional responses. The system is enhanced with a human-in-the-loop feedback mechanism for model evaluation.",
-    tech: ["Python", "LangChain", "Google Gemini API", "FAISS", "Streamlit", "RAG"],
+    category: "LLM • RAG • Vector Search",
+    desc: "Interactive conversational assistant web app letting recruiters query candidate background, metrics, and experience in real time with cited grounding.",
+    tech: ["Python", "LangChain", "Gemini API", "FAISS", "Streamlit", "RAG"],
     demo: "https://gettoknowvarel.streamlit.app/",
     repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/chat_cv"
   },
   {
-    title: "Short-Video Food Recommender System",
-    thumb: "assets/projects/food_recommender.png",
-    category: ["LLM", "RAG", "Data Science"],
-    desc:
-      "A recommendation system designed to leverage corporate documentation and improve knowledge retrieval accuracy.",
-    longDesc:
-      "Built a complete RAG pipeline including document chunking, embedding, indexing, and retrieval for internal Q&A. The project focused on improving answer relevance and simplifying access to company knowledge.",
-    tech: ["Python", "System Recommendation", "Deep Learning"],
-    demo: "https://drive.google.com/file/d/1Y1NsAsONjWcMM15Gwr2Npu6QwilvOBwv/view?usp=sharing",
-    repo: "https://github.com/YusufLeoR/sistem-rekomendasi_mie-ayam-rohimah/tree/main",
-    huggingface: "https://huggingface.co/YusufLR/model_mie-ayam-rohimah/tree/main"
-  },
-  {
-    title: "RAG-based Intelligent Chatbot",
-    thumb: "/assets/projects/kca.png",
-    category: ["LLM", "RAG", "Data Science"],
-    desc:
-      "An internal Retrieval-Augmented Generation chatbot designed to leverage corporate documentation and improve knowledge retrieval accuracy.",
-    longDesc:
-      "Built a complete RAG pipeline including document chunking, embedding, indexing, and retrieval for internal Q&A. The project focused on improving answer relevance and simplifying access to company knowledge.",
-    tech: ["Python", "LLM", "RAG", "Streamlit"],
-    demo: "",
-    repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/knowledge-continuity-assistant"
-  },
-  {
     title: "Baby Position Safety Detection (YOLOv9)",
     thumb: "/assets/projects/bod.png",
-    category: ["Computer Vision", "Safety"],
-    desc:
-      "A computer vision model to detect baby positions (sleeping, standing, near bed edges) for safety monitoring purposes.",
-    longDesc:
-      "Developed a custom YOLOv9 model to classify baby positions under various conditions. The dataset was labeled and validated to improve robustness in real-world scenarios.",
-    tech: ["Python", "YOLOv9", "Roboflow", "CVAT"],
+    category: "Computer Vision • Safety AI",
+    desc: "Custom YOLOv9 model detecting baby positions (sleeping, standing, near bed edge) under variable lighting conditions for child safety monitoring.",
+    tech: ["Python", "YOLOv9", "Roboflow", "CVAT", "PyTorch"],
     demo: "",
     repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/baby_object_detection"
   },
   {
-    title: "Personal Color Detector (DBS Capstone Project)",
+    title: "Personal Color Detector (DBS Capstone)",
     thumb: "/assets/projects/dbs.png",
-    category: ["Computer Vision", "Dashboard"],
-    desc:
-      "A computer vision application that detects personal color tones to provide fashion recommendations, deployed through a dashboard.",
-    longDesc:
-      "Capstone project of DBS Coding Camp: built a CNN-based classifier for personal color detection, performed dataset labeling and augmentation, evaluated model performance, and deployed the solution to a web dashboard for user testing.",
-    tech: ["Python", "CNN", "Streamlit", "Computer Vision"],
+    category: "Coding Camp 2026 DBS • ML Cohort",
+    desc: "Capstone project at Coding Camp 2026 by DBS Foundation as Machine Learning Engineer Cohort. CNN-based classification model identifying facial color tones to provide styling recommendations, deployed as an interactive dashboard.",
+    tech: ["Python", "CNN", "Streamlit", "Computer Vision", "TensorFlow"],
     demo: "https://color-tone-detector.vercel.app/home",
     repo: "https://github.com/Capstone-Coding-Camp-CC25-CF139"
   },
   {
     title: "Heart Disease Prediction Dashboard",
     thumb: "/assets/projects/hdp.png",
-    category: ["Data Science", "Dashboard"],
-    desc:
-      "A heart disease prediction classification model with hyperparameter tuning, presented through an interactive dashboard.",
-    longDesc:
-      "A health analytics classification project involving EDA, feature engineering, training multiple models, hyperparameter tuning, and presenting results via an interactive dashboard for better interpretability.",
-    tech: ["Python", "Machine Learning", "Streamlit"],
+    category: "Machine Learning • Diagnostics",
+    desc: "Supervised classification model with hyperparameter tuning, deployed via an interactive diagnostics dashboard with full feature interpretability.",
+    tech: ["Python", "Machine Learning", "Streamlit", "Scikit-Learn"],
     demo: "https://varelantoni-dashboard.streamlit.app/heart_disease_prediction",
     repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/heart_disease_prediction"
   }
 ];
 
-export const achievements = [
+export const experience = [
   {
-    title: "Finalist",
-    subtitle: "AI Innovation Challenge COMPFEST 17",
-    desc: "Selected as a finalist in a prestigious national AI competition developing cutting-edge solutions.",
-    date: "2025"
+    role: "AI Engineer (Graduate Trainee)",
+    company: "99 Group",
+    logoPng: "/assets/company/99.png",
+    period: "May 2026 - Present",
+    location: "Jakarta, Indonesia",
+    isCurrent: true,
+    outcomes: [
+      "Built and launched autonomous conversational voice calling agents for inbound property leads; achieved 2.9x higher conversion to Interest stage (4.35% vs 1.52%) and 2.1x higher conversion to SVS (1.09% vs 0.51%) vs manual telesales.",
+      "Designed an automated LLM content generation process with deterministic quality guardrails for Rumah123 KPR pages, driving +98% organic clicks and +87% CTR over an evaluation month.",
+      "Developed an omnichannel real-estate CRM integrating WhatsApp, Gupshup, and 3CX telephony into a single platform with automated deployment workflows."
+    ],
+    metrics: [
+      "2.9x Lead Conversion",
+      "2.1x SVS Conversion",
+      "+98% Organic Clicks",
+      "+87% CTR"
+    ],
+    tools: ["Python", "Retell AI", "n8n", "LLMs", "Prompt Engineering", "SEO", "TypeScript", "React", "Go"]
   },
   {
-    title: "1st Place Winner",
-    subtitle: "ICT Business Idea Competition ITCC",
-    desc: "Secured the top position by presenting an innovative ICT-based business solution.",
-    date: "2024"
+    role: "Computer Vision Engineer - Intern",
+    company: "CADIT Consultants Asia Pte Ltd",
+    logoPng: "/assets/company/cadit.png",
+    period: "Oct 2025 - Jan 2026",
+    location: "Jakarta, Indonesia",
+    isCurrent: false,
+    outcomes: [
+      "Engineered an AI-based monitoring system for Early Detection of Cow Lameness, combining YOLOv11 pose estimation, Dense Optical Flow (Farneback), and Bi-LSTM to achieve 95.68% test accuracy across 4 severity tiers without wearable sensors.",
+      "Built real-time quality inspection system for a manufacturing assembly line automating component placement validation and OCR text extraction.",
+      "Validated and deployed computer vision inspection systems in live factory production, ensuring high-accuracy pass/fail signals to support automated quality control."
+    ],
+    metrics: ["95.68% Cow Lameness Accuracy", "Live Factory Floor Deployment", "Automated Visual Inspection"],
+    tools: ["Python", "PyTorch", "YOLOv11", "LSTM", "Optical Flow", "CVAT", "GitLab", "YOLO", "OpenCV", "Docker"]
   },
   {
-    title: "1st Place Winner",
-    subtitle: "Business Plan Pokja Scientific Competition",
-    desc: "Won first place for a comprehensive business plan strategy validating feasibility.",
-    date: "2024"
+    role: "Data Scientist - Intern",
+    company: "PT Telkom Indonesia",
+    logoPng: "/assets/company/telkom.png",
+    period: "May 2025 - Aug 2025",
+    location: "Bandung, Indonesia",
+    isCurrent: false,
+    outcomes: [
+      "Constructed an internal knowledge retrieval chatbot with RAG over company documentation to accelerate internal team decision-making.",
+      "Trained a custom computer vision model to classify infant sleeping and standing postures near bed edges for an automated safety monitoring initiative."
+    ],
+    metrics: ["Enterprise Knowledge RAG", "Safety Monitoring Model"],
+    tools: ["Python", "Roboflow", "Streamlit", "Google Colab", "GitHub", "YOLOv9", "FAISS"]
   },
   {
-    title: "Best Portfolio / Graduate",
-    subtitle: "DQLab Machine Learning & AI Bootcamp",
-    desc: "Learn about Machine Learning, Deep Learning and deploying a model to a dashboard. Recognized as one of the best participants.",
-    date: "2024"
+    role: "Data Scientist - Project-Based Internship",
+    company: "Home Credit Indonesia",
+    logoPng: "/assets/company/homecredit.png",
+    period: "Dec 2024",
+    location: "Remote",
+    isCurrent: false,
+    outcomes: [
+      "Completed intensive project-based internship applying Big Data, data warehousing, and machine learning pipelines to financial consumer datasets.",
+      "Earned an average score of 81/100 on model validation and business presentation assessments."
+    ],
+    metrics: ["Evaluation Score 81/100"],
+    tools: ["Excel", "MySQL", "Python", "Google Colab", "Scikit-Learn"]
   }
 ];
 
-export const certifications = [];
+export const professionalTraining = [
+  {
+    role: "Machine Learning Engineer Cohort",
+    org: "Coding Camp 2026 by DBS Foundation",
+    logoPng: "/assets/company/dbs.png",
+    period: "Feb 2026 - Jun 2026",
+    capstone: "Personal Color Detector (DBS Capstone)",
+    capstoneDemo: "https://color-tone-detector.vercel.app/home",
+    capstoneRepo: "https://github.com/Capstone-Coding-Camp-CC25-CF139",
+    detail: "Completed intensive Machine Learning Engineer Cohort path covering data engineering, ML algorithms, deep learning architectures, and GenAI (earned 13 verified certificates). Developed 'Personal Color Detector' as the final capstone project.",
+    tools: ["Machine Learning", "Deep Learning", "TensorFlow", "Generative AI", "Python", "Streamlit"]
+  },
+  {
+    role: "Machine Learning & AI Bootcamp Graduate (Batch 14)",
+    org: "DQLab",
+    logoPng: "/assets/company/dqlab.png",
+    period: "Oct 2024 - Dec 2024",
+    capstone: "Heart Disease Prediction Model",
+    capstoneDemo: "https://varelantoni-dashboard.streamlit.app/heart_disease_prediction",
+    capstoneRepo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/heart_disease_prediction",
+    detail: "Completed 3-month intensive bootcamp in ML and Deep Learning. Capstone Project: Heart Disease Prediction Model. Recognized as one of the best participants.",
+    tools: ["Python", "Google Colab", "Streamlit", "Machine Learning", "Scikit-Learn"]
+  }
+];
 
-export const organizations = [
+export const competitionsAndLeadership = [
   {
+    type: "Award",
+    title: "1st Place Winner",
+    event: "ICT Business Idea Competition (ITCC)",
+    year: "2024",
+    detail: "Awarded top national position for designing a viable, tech-enabled enterprise platform."
+  },
+  {
+    type: "Award",
+    title: "1st Place Winner",
+    event: "Pokja Scientific Competition - Business Plan",
+    year: "2024",
+    detail: "Secured 1st place with a validated financial and go-to-market plan for an AI product."
+  },
+  {
+    type: "Competition",
+    title: "Finalist",
+    event: "COMPFEST 17 - AI Innovation Challenge",
+    year: "2025",
+    detail: "Selected as national finalist in Indonesia's premier university-level AI competition."
+  },
+  {
+    type: "Leadership",
     title: "Manager of Organizational Development",
-    subtitle: "Society of Renewable Energy UB",
-    desc: "Built organizational culture, evaluated development programs, and conducted soft skills training.",
-    date: "Sep 2024 - Present",
-    logo: "/assets/org/SREUB.png" 
+    event: "Society of Renewable Energy UB (HR Division)",
+    year: "2024 - 2025",
+    logo: "/assets/org/SREUB.png",
+    detail: "Directed internal development programs, leadership workshops, and performance evaluations."
   },
   {
+    type: "Leadership",
     title: "Project Officer",
-    subtitle: "Study With SRE x Lawnergy Talks 2024",
-    desc: "Led four divisions and coordinated strategic planning to ensure successful seminar execution.",
-    date: "Oct 2024 - Nov 2024",
-    logo: "/assets/org/SREUB.png"
+    event: "Study With SRE x Lawnergy Talks",
+    year: "2024",
+    logo: "/assets/org/SREUB.png",
+    detail: "Coordinated four functional teams across planning, logistics, and guest speaker relations."
   },
   {
-    title: "Head of Event",
-    subtitle: "Company Visit & Power Plant Visit SRE UB 2024",
-    desc: "Led renewable energy company visits, managing logistics and strategic partnerships.",
-    date: "Mar 2024 - May 2024",
-    logo: "/assets/org/SREUB.png"
-  },
-  {
-    title: "Associate of Human Resources",
-    subtitle: "Society of Renewable Energy UB",
-    desc: "Streamlined operations, screened 80+ candidates, and hosted key organizational events.",
-    date: "Nov 2023 - Sep 2024",
-    logo: "/assets/org/SREUB.png"
-  },
-  {
+    type: "Organization",
     title: "Public Relations Staff of FILKOMPRENEUR 2023",
-    subtitle: "BEM FILKOM UB",
-    desc: "Managed public relations, media outreach, and communication to promote student entrepreneurship.",
-    date: "Jun 2023 - Nov 2023",
-    logo: "/assets/org/filkomprenuer.png" 
+    event: "BEM FILKOM UB",
+    year: "2023",
+    logo: "/assets/org/filkomprenuer.png",
+    detail: "Managed public relations, media outreach, and communication to promote student entrepreneurship."
   },
   {
+    type: "Organization",
     title: "Facilitator of Synergy of Symphony 2023",
-    subtitle: "KBMDSI FILKOM UB",
-    desc: "Served as a Facilitator to guide new students and foster an inclusive environment.",
-    date: "Sep 2023 - Nov 2023",
-    logo: "/assets/org/sos.png" 
+    event: "KBMDSI FILKOM UB",
+    year: "2023",
+    logo: "/assets/org/sos.png",
+    detail: "Guided new students and fostered an inclusive academic environment."
   },
   {
+    type: "Organization",
     title: "Public Relations Staff of Leader of Tomorrow 5.0",
-    subtitle: "BEM FILKOM UB",
-    desc: "Handled external communications and public relations strategies to shape future leaders.",
-    date: "Jun 2023 - Oct 2023",
-    logo: "/assets/org/lot.png"
+    event: "BEM FILKOM UB",
+    year: "2023",
+    logo: "/assets/org/lot.png",
+    detail: "Handled external communications and media strategies."
   },
   {
+    type: "Organization",
     title: "Security Staff of Inauguration FILKOM 2022",
-    subtitle: "BEM FILKOM UB",
-    desc: "Ensured event safety, crowd control, and protocol enforcement as Security Staff.",
-    date: "Dec 2022 - Jan 2023",
-    logo: "/assets/org/inau.png"
+    event: "BEM FILKOM UB",
+    year: "2022",
+    logo: "/assets/org/inau.png",
+    detail: "Ensured event safety and protocol enforcement."
+  }
+];
+
+export const certifications = [
+  {
+    title: "Forward Program",
+    issuer: "McKinsey.org - McKinsey & Company",
+    year: "2026",
+    logo: "/assets/company/mckinsey.svg",
+    icon: "simple-icons:mckinseyandcompany"
+  },
+  {
+    title: "Introduction to Microsoft Excel",
+    issuer: "Coursera",
+    year: "2025",
+    icon: "simple-icons:coursera"
+  },
+  {
+    title: "Data Science Project-Based Internship",
+    issuer: "Rakamin Academy x Home Credit Indonesia",
+    year: "2024",
+    logo: "/assets/company/homecredit.png",
+    icon: "mdi:certificate-outline"
+  },
+  {
+    title: "Belajar Dasar Data Science",
+    issuer: "Dicoding Indonesia",
+    year: "2024",
+    icon: "mdi:school-outline"
+  },
+  {
+    title: "Data Analytics Job Simulation",
+    issuer: "Accenture North America - Forage",
+    year: "2024",
+    icon: "simple-icons:accenture"
+  },
+  {
+    title: "10+ SQL & MySQL Credentials",
+    issuer: "DQLab",
+    year: "2024",
+    logo: "/assets/company/dqlab.png",
+    icon: "simple-icons:mysql"
+  },
+  {
+    title: "ASEAN Data Science Explorers Enablement",
+    issuer: "SAP (Analytics Cloud & Build Apps)",
+    year: "2024",
+    icon: "simple-icons:sap"
   }
 ];
