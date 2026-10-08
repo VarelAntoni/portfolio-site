@@ -2,6 +2,7 @@ export const profile = {
   name: "Muhammad Varel Antoni",
   role: "AI Engineer (Graduate Trainee)",
   company: "99 Group",
+  tagline: "AI/ML Engineer | Ex-Computer Vision Engineer Intern @ CADIT Consultants Asia Pte Ltd | Ex-Data Scientist Intern @ PT Telkom Indonesia | Fresh Graduate Information Technology Student @ University of Brawijaya",
   positioning: "I build AI systems that move business numbers.",
   summary:
     "Information Technology graduate (GPA 3.83, Universitas Brawijaya) and AI Engineer at 99 Group. I design autonomous voice agents, production LLM pipelines, and computer vision systems that deliver verifiable business impact-from 2.9x lead conversion to live factory line validation.",
@@ -20,6 +21,14 @@ export const profile = {
     gpa: "3.83 / 4.00",
     period: "Aug 2022 - Jan 2026"
   }
+};
+
+export const about = {
+  title: "About Me",
+  paragraphs: [
+    "I'm Muhammad Varel Antoni, an Information Technology student at the University of Brawijaya with a strong interest in Data Science, Machine Learning Engineer and Artificial Intelligence. I enjoy transforming data into meaningful insights and building practical AI solutions that address real-world problems. My experience includes developing end-to-end machine learning pipelines from data preparation and modeling to evaluation and deployment across projects in computer vision and LLM-based applications.",
+    "Beyond modeling, I focus on delivering usable and impactful products by designing clear workflows, ensuring high-quality data, and deploying prototypes using tools such as Streamlit and others for real-world testing. I am continuously learning and highly motivated to contribute to internship or project opportunities as a Data Scientist, Machine Learning Engineer, or Computer Vision Engineer, collaborating with teams to build reliable, user-centered AI systems."
+  ]
 };
 
 export const keyMetrics = [
