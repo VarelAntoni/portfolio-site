@@ -118,7 +118,7 @@ export default function Hero() {
                     <span className="text-[10px] uppercase tracking-wider text-ink font-semibold">Content & RAG</span>
                   </div>
                   <p className="text-[11px] text-ink-muted leading-relaxed font-sans">
-                    Production RAG assistants and automated SEO content engines with verified +98% organic click growth.
+                    Production RAG assistants (ChromaDB, FastMCP, SQL guardrails) and automated SEO content engines (+98% organic clicks).
                   </p>
                 </div>
                 <div className="p-3 bg-paper-subtle border border-rule space-y-1">
@@ -127,7 +127,7 @@ export default function Hero() {
                     <span className="text-[10px] uppercase tracking-wider text-ink font-semibold">Computer Vision</span>
                   </div>
                   <p className="text-[11px] text-ink-muted leading-relaxed font-sans">
-                    Factory assembly edge quality inspection and spatio-temporal video classification (95.68% accuracy).
+                    Dockerized YOLO Pose + ROI cycle-time tracking, custom PyTorch architectures, and spatio-temporal classification (95.68% accuracy).
                   </p>
                 </div>
               </div>

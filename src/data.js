@@ -97,22 +97,22 @@ export const caseStudies = [
   },
   {
     id: "03",
-    title: "Assembly-Line Real-Time Quality Inspection",
-    client: "CADIT Consultants Asia",
+    title: "TV Assembly Line Cycle-Time Monitoring",
+    client: "CADIT Consultants Asia (R&D PoC)",
     clientLogo: "/assets/company/cadit.png",
-    year: "2025-2026",
-    headlineOutcome: "Deployed in live factory production with real-time text extraction",
-    metricNumeral: "100%",
-    metricLabel: "Live Line Deployment",
-    metricContext: "Continuous component validation and OCR on an active manufacturing line.",
+    year: "2025",
+    headlineOutcome: "Dockerized Flask + YOLO11n-Pose cycle-time tracking over live CCTV",
+    metricNumeral: "3-ROI",
+    metricLabel: "State Machine Tracking",
+    metricContext: "Tracks QUEUEING, ASSEMBLY, and MOVING states with live cycle-time counter.",
     problem:
-      "Manual visual inspection of assembled components on the factory floor was subject to inspector fatigue, variable lighting, and missed defects in fast-moving line cycles.",
+      "Manual tracking of TV assembly duration and conveyor transition intervals on factory lines makes it difficult to measure station cycle time accurately.",
     whatIBuilt:
-      "Constructed an edge-ready computer vision inspection system integrating custom PyTorch models, dynamic region-of-interest (ROI) logic, and automated OCR text extraction to validate critical component placements instantly.",
+      "Built an industrial computer vision PoC combining YOLO11n-Pose (17 COCO keypoints) with a custom-trained YOLO TV detector (best.pt) and a 3-ROI state machine (WORKSTATION, BTN, MOVING) in OpenCV, served as an auto-reconnecting MJPEG stream via Flask and containerized with Docker Compose.",
     result:
-      "Deployed and validated the solution directly on an active industrial assembly line, providing reliable pass/fail signals to support automated quality-control decisions with zero line stoppage.",
-    stack: ["Python", "PyTorch", "OpenCV", "CVAT", "GitLab", "Docker"],
-    thumb: null,
+      "Delivered real-time assembly status and millisecond cycle-time telemetry in a local browser interface without sending factory CCTV streams to external cloud services.",
+    stack: ["Python", "PyTorch", "YOLO11n-Pose", "OpenCV", "Flask", "Docker", "CVAT"],
+    thumb: "/assets/projects/tv_assembly.png",
     link: null
   },
   {
@@ -124,14 +124,14 @@ export const caseStudies = [
     headlineOutcome: "95.68% accuracy across 4 severity tiers without wearable sensors",
     metricNumeral: "95.68%",
     metricLabel: "Test Accuracy",
-    metricContext: "Classifies lameness across 4 severity levels using 40-frame temporal sequences.",
+    metricContext: "Evaluated on 301 40-frame temporal sequences (Healthy, Mild, Moderate, Severe).",
     problem:
       "Undetected dairy cattle lameness severely reduces milk yield and animal welfare. Conventional automated methods depend on costly, fragile wearable sensors that stress the animals.",
     whatIBuilt:
-      "Developed a non-invasive spatio-temporal deep learning pipeline combining YOLOv11 pose estimation to track anatomical joints (hooves, knees), Dense Optical Flow (Farneback) to capture dynamic gait velocities, and a Bidirectional LSTM network over 40-frame sequence windows.",
+      "Built a two-stage spatio-temporal pipeline: annotated 2,500 cow frames (20 keypoints) in Roboflow to train YOLOv11-Pose, extracted bounding-box-normalized Dense Optical Flow (Farneback) vectors at each joint, and trained a 1-layer Bidirectional LSTM (LayerNorm + Dropout 0.4) over 40-frame sliding windows.",
     result:
-      "Achieved 95.68% test accuracy across Healthy, Mild, Moderate, and Severe classes, proving the feasibility of continuous smart-farming camera surveillance without wearable hardware.",
-    stack: ["Python", "PyTorch", "YOLOv11", "LSTM", "Optical Flow", "OpenCV"],
+      "Achieved 95.68% test accuracy across 301 sequences (Healthy, Mild, Moderate, and Severe), proving continuous smart-farming gait surveillance without wearable hardware.",
+    stack: ["Python", "PyTorch", "YOLOv11-Pose", "Bi-LSTM", "Optical Flow", "OpenCV", "Roboflow"],
     thumb: "/assets/projects/cow_lameness_result.png",
     link: "https://github.com/VarelAntoni/Early-Detection-of-Cow-Lameness"
   },
@@ -154,27 +154,74 @@ export const caseStudies = [
     stack: ["Python", "LangChain", "Gemini API", "FAISS", "Streamlit", "RAG"],
     thumb: "/assets/projects/get_to_know.png",
     link: "https://gettoknowvarel.streamlit.app/"
+  },
+  {
+    id: "06",
+    title: "Enterprise AI Data Analytics Chatbot",
+    client: "Independent / Production System",
+    clientLogo: null,
+    year: "2026",
+    headlineOutcome: "100% SQL injection defense and 80% RAG Hit Rate@3 across 20K rows",
+    metricNumeral: "100%",
+    metricLabel: "SQL Guardrail Defense",
+    metricContext: "Read-only PostgreSQL + DuckDB analytics and ChromaDB SOP RAG via FastMCP.",
+    problem:
+      "Business teams need to query structured financial databases and internal SOP PDFs in natural language without risking unsafe SQL execution, prompt injection, or ungrounded answers.",
+    whatIBuilt:
+      "Engineered a multi-source router across Supabase PostgreSQL (20,000 transactions), DuckDB, and ChromaDB RAG with Gemini Vision PDF fallback using FastMCP, FastAPI, and Plotly charts, protected by schema introspection and read-only SQL allowlist/regex guardrails.",
+    result:
+      "Reached 100% SQL injection defense and 80% RAG Hit Rate@3 with automated LLM fallback handling, deployed live on Hugging Face Spaces with Docker.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "ChromaDB", "FastMCP", "Gemini API", "Docker"],
+    thumb: "/assets/projects/analytics_chatbot.png",
+    link: "https://varelantoni-analytics-chatbot.hf.space"
   }
 ];
 
 export const allProjects = [
   {
+    title: "Enterprise AI Data Analytics Chatbot",
+    thumb: "/assets/projects/analytics_chatbot.png",
+    category: "RAG • PostgreSQL • AI Security",
+    desc: "Natural-language analytics assistant querying 20K PostgreSQL transactions and internal SOPs via FastMCP, ChromaDB RAG, Plotly charts, and read-only SQL guardrails (100% injection defense).",
+    tech: ["Python", "FastAPI", "PostgreSQL", "ChromaDB", "FastMCP", "Gemini API", "Docker"],
+    demo: "https://varelantoni-analytics-chatbot.hf.space",
+    repo: "https://github.com/VarelAntoni/AI-Data-Analytics-Chatbot"
+  },
+  {
+    title: "Warga Aduan Real-time dan Percaya (WARP)",
+    thumb: "/assets/projects/warp.png",
+    category: "Computer Vision • FastAPI • MLOps",
+    desc: "COMPFEST 17 Finalist web app using custom YOLOv9m (89.47% mAP50), structured Gemini JSON outputs, and Nominatim geocoding, served via unified FastAPI + Docker on Hugging Face Spaces and Vercel.",
+    tech: ["Python", "FastAPI", "YOLOv9m", "Gemini API", "React", "Supabase", "Docker"],
+    demo: "https://warp-application.vercel.app/",
+    repo: "https://github.com/VarelAntoni/Warp"
+  },
+  {
+    title: "Palm Fruit Quality Grading: YOLO11 vs YOLO11-Pear",
+    thumb: "/assets/projects/palm_yolo11_pear.png",
+    category: "Research Project • PyTorch Architecture",
+    desc: "Undergraduate thesis modifying yolo11m in PyTorch with C2PSS attention, DySample upsampling, and a 160x160 auxiliary P2 head via forward hooks across 4,728 images (98.76% mAP50, 81.39% mAP50-95 at epoch 200).",
+    tech: ["Python", "PyTorch", "YOLO11", "Roboflow", "OpenCV", "Pandas"],
+    demo: "",
+    repo: ""
+  },
+  {
+    title: "TV Assembly Line Cycle-Time Monitoring",
+    thumb: "/assets/projects/tv_assembly.png",
+    category: "CADIT Consultants Asia • Industrial R&D",
+    desc: "Containerized Flask + Docker Compose PoC combining YOLO11n-Pose, a custom YOLO TV detector, and a 3-ROI state machine to measure live assembly cycle time over CCTV.",
+    tech: ["Python", "PyTorch", "YOLO11n-Pose", "OpenCV", "Flask", "Docker"],
+    demo: "",
+    repo: ""
+  },
+  {
     title: "Early Detection of Cow Lameness (AI-Based Monitoring)",
     thumb: "/assets/projects/cow_lameness_result.png",
     category: "CADIT Consultants Asia • Computer Vision",
-    desc: "Engineered at CADIT Consultants Asia: Spatio-temporal deep learning combining YOLOv11 Pose Estimation and Dense Optical Flow to classify cow lameness severity with 95.68% accuracy.",
-    tech: ["Python", "PyTorch", "YOLOv11", "LSTM", "OpenCV", "Optical Flow"],
+    desc: "Engineered at CADIT Consultants Asia: Spatio-temporal deep learning combining YOLOv11-Pose (20 keypoints), Dense Optical Flow, and Bi-LSTM over 40-frame windows with 95.68% accuracy across 301 sequences.",
+    tech: ["Python", "PyTorch", "YOLOv11-Pose", "Bi-LSTM", "OpenCV", "Roboflow"],
     demo: "",
     repo: "https://github.com/VarelAntoni/Early-Detection-of-Cow-Lameness"
-  },
-  {
-    title: "Facility Maintenance Request Website (AI-Powered)",
-    thumb: "/assets/projects/warp.png",
-    category: "Computer Vision • Gemini API",
-    desc: "AI damage reporting web application where custom-trained YOLOv9 detects facility damage and auto-generates descriptive reports via Google Gemini API.",
-    tech: ["Python", "YOLOv9", "Gemini API", "Streamlit", "Roboflow", "Railway"],
-    demo: "https://warp1.up.railway.app/",
-    repo: "https://github.com/adhiyasaa/Warp/tree/varel-docker"
   },
   {
     title: "Short-Video Food Recommender System",
@@ -252,12 +299,12 @@ export const experience = [
     location: "Jakarta, Indonesia",
     isCurrent: false,
     outcomes: [
-      "Engineered an AI-based monitoring system for Early Detection of Cow Lameness, combining YOLOv11 pose estimation, Dense Optical Flow (Farneback), and Bi-LSTM to achieve 95.68% test accuracy across 4 severity tiers without wearable sensors.",
-      "Built real-time quality inspection system for a manufacturing assembly line automating component placement validation and OCR text extraction.",
-      "Validated and deployed computer vision inspection systems in live factory production, ensuring high-accuracy pass/fail signals to support automated quality control."
+      "Engineered an AI-based monitoring system for Early Detection of Cow Lameness from 2,500 Roboflow frames (20 keypoints) and YouTube gait clips, combining YOLOv11-Pose, Dense Optical Flow (Farneback), and Bi-LSTM to achieve 95.68% test accuracy across 301 sequences.",
+      "Built a containerized TV assembly cycle-time monitoring PoC using YOLO11n-Pose, custom YOLO detection, a 3-ROI state machine, Flask MJPEG streaming, and Docker Compose.",
+      "Annotated maritime worker safety datasets in CVAT and benchmarked lightweight classification models (MobileNetV1/V2, SqueezeNet, NanoDet, YOLO11n-cls) for ship-vs-dock scene classification."
     ],
-    metrics: ["95.68% Cow Lameness Accuracy", "Live Factory Floor Deployment", "Automated Visual Inspection"],
-    tools: ["Python", "PyTorch", "YOLOv11", "LSTM", "Optical Flow", "CVAT", "GitLab", "YOLO", "OpenCV", "Docker"]
+    metrics: ["95.68% Cow Lameness Accuracy", "Dockerized TV Assembly PoC", "5-Model Edge CV Benchmark"],
+    tools: ["Python", "PyTorch", "YOLOv11-Pose", "Bi-LSTM", "Optical Flow", "CVAT", "Flask", "OpenCV", "Docker", "Roboflow"]
   },
   {
     role: "Data Scientist - Intern",
@@ -285,7 +332,7 @@ export const experience = [
       "Earned an average score of 81/100 on model validation and business presentation assessments."
     ],
     metrics: ["Evaluation Score 81/100"],
-    tools: ["Excel", "MySQL", "Python", "Google Colab", "Scikit-Learn"]
+    tools: ["Excel", "MySQL", "Python", "Pandas", "Google Colab", "Scikit-Learn"]
   }
 ];
 
