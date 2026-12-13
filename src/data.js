@@ -161,17 +161,17 @@ export const caseStudies = [
     client: "Independent / Production System",
     clientLogo: null,
     year: "2026",
-    headlineOutcome: "100% SQL injection defense and 80% RAG Hit Rate@3 across 20K rows",
+    headlineOutcome: "100% SQL injection defense and 100% RAG Hit Rate@3 across 20K rows",
     metricNumeral: "100%",
-    metricLabel: "SQL Guardrail Defense",
-    metricContext: "Read-only PostgreSQL + DuckDB analytics and ChromaDB SOP RAG via FastMCP.",
+    metricLabel: "SQL & RAG Benchmark",
+    metricContext: "LangGraph multi-source agent over PostgreSQL, DuckDB, and ChromaDB.",
     problem:
       "Business teams need to query structured financial databases and internal SOP PDFs in natural language without risking unsafe SQL execution, prompt injection, or ungrounded answers.",
     whatIBuilt:
-      "Engineered a multi-source router across Supabase PostgreSQL (20,000 transactions), DuckDB, and ChromaDB RAG with Gemini Vision PDF fallback using FastMCP, FastAPI, and Plotly charts, protected by schema introspection and read-only SQL allowlist/regex guardrails.",
+      "Engineered a stateful LangChain + LangGraph agent routing across Supabase PostgreSQL (20,000 transactions), DuckDB, and ChromaDB RAG with Gemini Vision PDF fallback, FastAPI, and Plotly charts, protected by schema introspection and read-only SQL allowlist/regex guardrails.",
     result:
-      "Reached 100% SQL injection defense and 80% RAG Hit Rate@3 with automated LLM fallback handling, deployed live on Hugging Face Spaces with Docker.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "ChromaDB", "FastMCP", "Gemini API", "Docker"],
+      "Reached 100% SQL injection defense, 100% SQL execution accuracy, and 100% RAG Hit Rate@3 (10/10 evaluation suite) with automated LLM fallback handling, deployed live on Hugging Face Spaces.",
+    stack: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "Gemini API", "Docker"],
     thumb: "/assets/projects/analytics_chatbot.png",
     link: "https://varelantoni-analytics-chatbot.hf.space"
   }
@@ -181,9 +181,9 @@ export const allProjects = [
   {
     title: "Enterprise AI Data Analytics Chatbot",
     thumb: "/assets/projects/analytics_chatbot.png",
-    category: "RAG • PostgreSQL • AI Security",
-    desc: "Natural-language analytics assistant querying 20K PostgreSQL transactions and internal SOPs via FastMCP, ChromaDB RAG, Plotly charts, and read-only SQL guardrails (100% injection defense).",
-    tech: ["Python", "FastAPI", "PostgreSQL", "ChromaDB", "FastMCP", "Gemini API", "Docker"],
+    category: "LangChain • LangGraph • AI Security",
+    desc: "Natural-language analytics assistant built with LangChain and LangGraph, querying 20K PostgreSQL transactions, DuckDB files, and ChromaDB SOPs with read-only SQL guardrails (10/10 eval, 100% injection defense).",
+    tech: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "Docker"],
     demo: "https://varelantoni-analytics-chatbot.hf.space",
     repo: "https://github.com/VarelAntoni/AI-Data-Analytics-Chatbot"
   },

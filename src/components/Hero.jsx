@@ -118,7 +118,7 @@ export default function Hero() {
                     <span className="text-[10px] uppercase tracking-wider text-ink font-semibold">Content & RAG</span>
                   </div>
                   <p className="text-[11px] text-ink-muted leading-relaxed font-sans">
-                    Production RAG assistants (ChromaDB, FastMCP, SQL guardrails) and automated SEO content engines (+98% organic clicks).
+                    Production RAG assistants (LangChain, LangGraph, ChromaDB, SQL guardrails) and automated SEO content engines (+98% organic clicks).
                   </p>
                 </div>
                 <div className="p-3 bg-paper-subtle border border-rule space-y-1">
