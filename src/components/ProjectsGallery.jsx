@@ -1,7 +1,7 @@
 import React from 'react';
 import { allProjects } from '../data';
 
-export default function ProjectsGallery() {
+export default function ProjectsGallery({ onSelectProject }) {
   return (
     <section id="projects" className="py-16 sm:py-20 md:py-28 border-b border-rule">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
@@ -27,8 +27,17 @@ export default function ProjectsGallery() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {allProjects.map((proj, idx) => (
             <div 
-              key={idx} 
-              className="border border-rule bg-paper-card flex flex-col justify-between hover:border-ink transition-colors duration-300 group shadow-sm"
+              key={proj.slug || idx}
+              onClick={() => onSelectProject && onSelectProject(proj.slug)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && onSelectProject) {
+                  e.preventDefault();
+                  onSelectProject(proj.slug);
+                }
+              }}
+              className="border border-rule bg-paper-card flex flex-col justify-between hover:border-ink transition-colors duration-300 group shadow-sm cursor-pointer"
             >
               <div>
                 {/* Visual Thumbnail */}
@@ -65,29 +74,45 @@ export default function ProjectsGallery() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-4 pt-2 border-t border-rule text-xs font-mono">
-                  {proj.repo && (
-                    <a
-                      href={proj.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-ink-muted hover:text-ink transition-colors flex items-center gap-1"
-                    >
-                      <span>Source</span>
-                      <span>↗</span>
-                    </a>
-                  )}
-                  {proj.demo && (
-                    <a
-                      href={proj.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-accent hover:text-accent-hover font-semibold transition-colors flex items-center gap-1"
-                    >
-                      <span>Live Demo</span>
-                      <span>↗</span>
-                    </a>
-                  )}
+                <div className="flex items-center justify-between gap-4 pt-2 border-t border-rule text-xs font-mono">
+                  <div className="flex items-center gap-4">
+                    {proj.repo && (
+                      <a
+                        href={proj.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-ink-muted hover:text-ink transition-colors flex items-center gap-1"
+                      >
+                        <span>Source</span>
+                        <span>↗</span>
+                      </a>
+                    )}
+                    {proj.demo && (
+                      <a
+                        href={proj.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-accent hover:text-accent-hover font-semibold transition-colors flex items-center gap-1"
+                      >
+                        <span>Live Demo</span>
+                        <span>↗</span>
+                      </a>
+                    )}
+                  </div>
+                  <a
+                    href={`/projects/${proj.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onSelectProject && onSelectProject(proj.slug);
+                    }}
+                    className="text-ink hover:text-accent font-semibold transition-colors flex items-center gap-1 ml-auto"
+                  >
+                    <span>Details</span>
+                    <span>→</span>
+                  </a>
                 </div>
               </div>
 

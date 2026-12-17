@@ -179,94 +179,224 @@ export const caseStudies = [
 
 export const allProjects = [
   {
+    slug: "ai-data-analytics-chatbot",
     title: "Enterprise AI Data Analytics Chatbot",
     thumb: "/assets/projects/analytics_chatbot.png",
     category: "LangChain • LangGraph • AI Security",
+    role: "AI & Full-Stack Engineer (Solo)",
+    timeline: "2026",
     desc: "Natural-language analytics assistant built with LangChain and LangGraph, querying 20K PostgreSQL transactions, DuckDB files, and ChromaDB SOPs with read-only SQL guardrails (10/10 eval, 100% injection defense).",
-    tech: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "Docker"],
+    tech: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "DuckDB", "Docker"],
     demo: "https://varelantoni-analytics-chatbot.hf.space",
-    repo: "https://github.com/VarelAntoni/AI-Data-Analytics-Chatbot"
+    repo: "https://github.com/VarelAntoni/AI-Data-Analytics-Chatbot",
+    metrics: [
+      { value: "10/10", label: "Evaluation Pass Rate" },
+      { value: "100%", label: "SQL Injection Defense" },
+      { value: "100%", label: "RAG Hit Rate@3" },
+      { value: "20,000", label: "PostgreSQL Rows" }
+    ],
+    details: {
+      problem: "Operational and finance teams needed to query structured transaction databases, ad-hoc CSV/Excel files, and internal SOP PDFs in plain language without writing SQL or risking unsafe LLM-generated queries.",
+      architecture: "Built a stateful LangChain + LangGraph agent (plan -> docs -> execute -> judge -> replan -> finalize) routing across Supabase PostgreSQL, DuckDB (CSV/XLSX/Sheets), and ChromaDB with all-MiniLM-L6-v2 local embeddings plus Gemini Vision fallback for image-heavy PDF pages. Enforced schema introspection and read-only SQL guardrails (SELECT-only allowlist, table allowlist, and regex checks).",
+      outcome: "Passed 10/10 comprehensive benchmark cases with 100% SQL execution accuracy, 100% SQL injection defense, and 100% RAG Hit Rate@3 (MRR 0.9), deployed live on Hugging Face Spaces with auto-generated Plotly visualizations."
+    }
   },
   {
+    slug: "warp",
     title: "Warga Aduan Real-time dan Percaya (WARP)",
     thumb: "/assets/projects/warp.png",
-    category: "Computer Vision • FastAPI • MLOps",
-    desc: "COMPFEST 17 Finalist web app using custom YOLOv9m (89.47% mAP50), structured Gemini JSON outputs, and Nominatim geocoding, served via unified FastAPI + Docker on Hugging Face Spaces and Vercel.",
-    tech: ["Python", "FastAPI", "YOLOv9m", "Gemini API", "React", "Supabase", "Docker"],
+    category: "Computer Vision • FastAPI • LangGraph",
+    role: "Team Lead & Machine Learning Engineer (Team of 3)",
+    timeline: "2025 - 2026 • COMPFEST 17 Finalist",
+    desc: "COMPFEST 17 Finalist web app using custom YOLOv9m (89.47% mAP50), FastAPI + Docker, structured Gemini JSON outputs, Nominatim geocoding, and a LangGraph agent checking nearby Supabase reports to escalate urgent issues.",
+    tech: ["Python", "FastAPI", "YOLOv9m", "LangChain", "LangGraph", "Gemini API", "React", "Supabase", "Docker"],
     demo: "https://warp-application.vercel.app/",
-    repo: "https://github.com/VarelAntoni/Warp"
+    repo: "https://github.com/VarelAntoni/Warp",
+    metrics: [
+      { value: "89.47%", label: "YOLOv9m mAP@50" },
+      { value: "89.90%", label: "Precision" },
+      { value: "6", label: "Damage Classes" },
+      { value: "Finalist", label: "COMPFEST 17" }
+    ],
+    details: {
+      problem: "Public facility damage reporting was slow and unstructured, making it hard for citizens to submit accurate descriptions and locations or for authorities to spot repeated complaints at the same spot.",
+      architecture: "Balanced a 6-class Roboflow dataset (500 samples/class) and trained YOLOv9m (imgsz 768, 50 epochs). Refactored legacy Node.js and Flask services into a unified FastAPI + Docker backend with OpenStreetMap Nominatim reverse geocoding and a LangGraph agent querying nearby Supabase reports (~500m radius) to escalate crowd-verified urgency via structured Gemini JSON outputs.",
+      outcome: "Achieved 89.47% mAP@50, shipped live on Vercel and Hugging Face Spaces, and advanced as a Finalist in the COMPFEST 17 AI Innovation Challenge."
+    }
   },
   {
+    slug: "palm-fruit-yolo11-pear",
     title: "Palm Fruit Quality Grading: YOLO11 vs YOLO11-Pear",
     thumb: "/assets/projects/palm_yolo11_pear.png",
     category: "Research Project • PyTorch Architecture",
+    role: "AI & Computer Vision Researcher (Undergraduate Thesis)",
+    timeline: "2025 • Universitas Brawijaya",
     desc: "Undergraduate thesis modifying yolo11m in PyTorch with C2PSS attention, DySample upsampling, and a 160x160 auxiliary P2 head via forward hooks across 4,728 images (98.76% mAP50, 81.39% mAP50-95 at epoch 200).",
     tech: ["Python", "PyTorch", "YOLO11", "Roboflow", "OpenCV", "Pandas"],
-    demo: "",
-    repo: ""
+    demo: "https://j-ptiik.ub.ac.id/index.php/j-ptiik/article/view/15977",
+    repo: "",
+    metrics: [
+      { value: "98.76%", label: "mAP@50 (Epoch 200)" },
+      { value: "81.39%", label: "mAP@50-95" },
+      { value: "97.62%", label: "F1-Score" },
+      { value: "4,728", label: "Annotated Images" }
+    ],
+    details: {
+      problem: "Oil palm fresh fruit bunches on plantations are frequently occluded by fronds and vary in scale, making ripeness grading across 5 maturity stages challenging for off-the-shelf detectors.",
+      architecture: "Curated 4,728 images across 5 ripeness classes (Immature, Partially Ripe, Fully Ripe, Over Ripe, Decayed) in Roboflow. Modified yolo11m in PyTorch by injecting C2PSS channel-spatial attention, replacing static nn.Upsample with dynamic DySample (PixelShuffle), and attaching a 160x160 auxiliary P2 head via forward hooks. Benchmarked 100, 200, and 300 epochs on an NVIDIA Quadro RTX 8000.",
+      outcome: "Both models peaked at epoch 200 before early overfitting at epoch 300. YOLO11-Pear gained +0.22% mAP50-95 (81.39% vs 81.17%) and produced higher confidence with fewer missed partially occluded bunches."
+    }
   },
   {
+    slug: "tv-assembly-cycle-time",
     title: "TV Assembly Line Cycle-Time Monitoring",
     thumb: "/assets/projects/tv_assembly.png",
     category: "CADIT Consultants Asia • Industrial R&D",
+    role: "Computer Vision Engineer Intern",
+    timeline: "Dec 2025 • CADIT R&D PoC",
     desc: "Containerized Flask + Docker Compose PoC combining YOLO11n-Pose, a custom YOLO TV detector, and a 3-ROI state machine to measure live assembly cycle time over CCTV.",
     tech: ["Python", "PyTorch", "YOLO11n-Pose", "OpenCV", "Flask", "Docker"],
     demo: "",
-    repo: ""
+    repo: "",
+    metrics: [
+      { value: "3-ROI", label: "State Machine" },
+      { value: "17", label: "Pose Keypoints" },
+      { value: "Local", label: "Docker CPU Inference" },
+      { value: "Real-Time", label: "Cycle & Transition Timer" }
+    ],
+    details: {
+      problem: "Manual timing of TV assembly stations and conveyor transitions on factory floors is error-prone and difficult to monitor continuously.",
+      architecture: "Combined YOLO11n-Pose (17 COCO keypoints) with a custom-trained YOLO TV detector (best.pt) and a 3-ROI state machine (WORKSTATION, BTN, MOVING) in OpenCV to log QUEUEING, ASSEMBLY, and MOVING states. Served auto-reconnecting MJPEG CCTV inference via Flask and containerized the CPU pipeline with Docker Compose.",
+      outcome: "Delivered real-time assembly duration and transition telemetry in a local web interface (localhost:5001) while keeping factory CCTV footage completely on-premise."
+    }
   },
   {
+    slug: "early-detection-cow-lameness",
     title: "Early Detection of Cow Lameness (AI-Based Monitoring)",
     thumb: "/assets/projects/cow_lameness_result.png",
     category: "CADIT Consultants Asia • Computer Vision",
+    role: "Computer Vision Engineer Intern",
+    timeline: "2025 - 2026 • CADIT R&D",
     desc: "Engineered at CADIT Consultants Asia: Spatio-temporal deep learning combining YOLOv11-Pose (20 keypoints), Dense Optical Flow, and Bi-LSTM over 40-frame windows with 95.68% accuracy across 301 sequences.",
     tech: ["Python", "PyTorch", "YOLOv11-Pose", "Bi-LSTM", "OpenCV", "Roboflow"],
     demo: "",
-    repo: "https://github.com/VarelAntoni/Early-Detection-of-Cow-Lameness"
+    repo: "https://github.com/VarelAntoni/Early-Detection-of-Cow-Lameness",
+    metrics: [
+      { value: "95.68%", label: "Test Accuracy" },
+      { value: "301", label: "Test Sequences" },
+      { value: "20", label: "Cow Keypoints" },
+      { value: "4", label: "Severity Classes" }
+    ],
+    details: {
+      problem: "Early cattle lameness detection typically depends on fragile, expensive wearable sensors, whereas static single-frame images cannot capture gait asymmetry.",
+      architecture: "Annotated 2,500 cow frames (20 anatomical keypoints) in Roboflow to train YOLOv11-Pose, extracted bounding-box-normalized Dense Optical Flow (Farneback) velocity vectors at each joint, and trained a 1-layer Bidirectional LSTM (LayerNorm + Dropout 0.4) over 40-frame sliding windows.",
+      outcome: "Classified Healthy, Mild, Moderate, and Severe lameness with 95.68% test accuracy across 301 sequences using standard camera video."
+    }
   },
   {
+    slug: "short-video-food-recommender",
     title: "Short-Video Food Recommender System",
     thumb: "/assets/projects/food_recommender.png",
     category: "Recommender Systems • Deep Learning",
+    role: "ML Engineer",
+    timeline: "2025",
     desc: "'For You Page'-style food ordering platform powered by a hybrid recommender system achieving 0.98 AUC and 97% preference prediction accuracy.",
     tech: ["Python", "Recommender Systems", "Deep Learning", "TensorFlow", "FastAPI"],
     demo: "https://drive.google.com/file/d/1Y1NsAsONjWcMM15Gwr2Npu6QwilvOBwv/view?usp=sharing",
-    repo: "https://github.com/YusufLeoR/sistem-rekomendasi_mie-ayam-rohimah/tree/main"
+    repo: "https://github.com/YusufLeoR/sistem-rekomendasi_mie-ayam-rohimah/tree/main",
+    metrics: [
+      { value: "0.98", label: "AUC Score" },
+      { value: "97%", label: "Preference Accuracy" }
+    ],
+    details: {
+      problem: "Standard menu lists lack personalization and engagement compared to short-video discovery feeds.",
+      architecture: "Built a hybrid deep learning recommender combining user interaction signals and item features, served through a FastAPI backend.",
+      outcome: "Achieved 0.98 AUC and 97% preference prediction accuracy in offline evaluation."
+    }
   },
   {
+    slug: "ai-knowledge-continuity-assistant",
     title: "AI Knowledge Continuity Assistant",
     thumb: "/assets/projects/get_to_know.png",
     category: "LLM • RAG • Vector Search",
+    role: "AI Engineer (Solo)",
+    timeline: "2025",
     desc: "Interactive conversational assistant web app letting recruiters query candidate background, metrics, and experience in real time with cited grounding.",
     tech: ["Python", "LangChain", "Gemini API", "FAISS", "Streamlit", "RAG"],
     demo: "https://gettoknowvarel.streamlit.app/",
-    repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/chat_cv"
+    repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/chat_cv",
+    metrics: [
+      { value: "<1s", label: "Query Latency" },
+      { value: "FAISS", label: "Vector Index" }
+    ],
+    details: {
+      problem: "Recruiters spend time manually scanning static PDF resumes without being able to query specific project context interactively.",
+      architecture: "Built a LangChain RAG pipeline backed by FAISS vector search and Google Gemini API, deployed on Streamlit with prompt grounding.",
+      outcome: "Enabled real-time Q&A over candidate projects and experience with cited source grounding."
+    }
   },
   {
+    slug: "baby-position-safety-detection",
     title: "Baby Position Safety Detection (YOLOv9)",
     thumb: "/assets/projects/bod.png",
     category: "Computer Vision • Safety AI",
+    role: "Data Scientist Intern (PT Telkom Indonesia)",
+    timeline: "May 2025 - Aug 2025",
     desc: "Custom YOLOv9 model detecting baby positions (sleeping, standing, near bed edge) under variable lighting conditions for child safety monitoring.",
     tech: ["Python", "YOLOv9", "Roboflow", "CVAT", "PyTorch"],
     demo: "",
-    repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/baby_object_detection"
+    repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/baby_object_detection",
+    metrics: [
+      { value: "3", label: "Posture Classes" },
+      { value: "YOLOv9", label: "Custom Detector" }
+    ],
+    details: {
+      problem: "Automated infant safety monitoring requires reliable detection of risky postures such as standing or moving near bed edges under varying lighting.",
+      architecture: "Annotated infant posture datasets using CVAT and Roboflow, and trained a custom YOLOv9 detector in PyTorch.",
+      outcome: "Delivered a working posture detection model for automated safety monitoring."
+    }
   },
   {
+    slug: "personal-color-detector",
     title: "Personal Color Detector (DBS Capstone)",
     thumb: "/assets/projects/dbs.png",
-    category: "Coding Camp 2026 DBS • ML Cohort",
-    desc: "Capstone project at Coding Camp 2026 by DBS Foundation as Machine Learning Engineer Cohort. CNN-based classification model identifying facial color tones to provide styling recommendations, deployed as an interactive dashboard.",
+    category: "Coding Camp 2025 DBS • ML Cohort",
+    role: "Machine Learning Engineer Cohort",
+    timeline: "Feb 2025 - Jun 2025",
+    desc: "Capstone project at Coding Camp by DBS Foundation as Machine Learning Engineer Cohort. CNN-based classification model identifying facial color tones to provide styling recommendations, deployed as an interactive dashboard.",
     tech: ["Python", "CNN", "Streamlit", "Computer Vision", "TensorFlow"],
     demo: "https://color-tone-detector.vercel.app/home",
-    repo: "https://github.com/Capstone-Coding-Camp-CC25-CF139"
+    repo: "https://github.com/Capstone-Coding-Camp-CC25-CF139",
+    metrics: [
+      { value: "CNN", label: "TensorFlow Classifier" },
+      { value: "Live", label: "Vercel Deployment" }
+    ],
+    details: {
+      problem: "Users often struggle to identify their seasonal skin undertone and matching color palettes without manual stylist consultations.",
+      architecture: "Trained a TensorFlow CNN image classification model on facial tone datasets and integrated it into an interactive web interface.",
+      outcome: "Deployed as the final capstone product for the DBS Foundation x Dicoding Machine Learning Engineer Cohort."
+    }
   },
   {
+    slug: "heart-disease-prediction",
     title: "Heart Disease Prediction Dashboard",
     thumb: "/assets/projects/hdp.png",
     category: "Machine Learning • Diagnostics",
+    role: "ML Engineer (DQLab Capstone)",
+    timeline: "Oct 2024 - Dec 2024",
     desc: "Supervised classification model with hyperparameter tuning, deployed via an interactive diagnostics dashboard with full feature interpretability.",
     tech: ["Python", "Machine Learning", "Streamlit", "Scikit-Learn"],
     demo: "https://varelantoni-dashboard.streamlit.app/heart_disease_prediction",
-    repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/heart_disease_prediction"
+    repo: "https://github.com/VarelAntoni/machine_learning_project/tree/main/heart_disease_prediction",
+    metrics: [
+      { value: "Live", label: "Streamlit Dashboard" },
+      { value: "Scikit-Learn", label: "Tuned Classifier" }
+    ],
+    details: {
+      problem: "Clinical risk screening benefits from interpretable tabular ML predictions rather than opaque black-box scores.",
+      architecture: "Built and tuned supervised Scikit-Learn classification models with preprocessing pipelines and feature importance visualization in Streamlit.",
+      outcome: "Deployed publicly as an interactive diagnostics dashboard for DQLab Batch 14."
+    }
   }
 ];
 
