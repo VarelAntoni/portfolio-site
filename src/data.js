@@ -170,8 +170,8 @@ export const caseStudies = [
     whatIBuilt:
       "Engineered a stateful LangChain + LangGraph agent routing across Supabase PostgreSQL (20,000 transactions), DuckDB, and ChromaDB RAG with Gemini Vision PDF fallback, FastAPI, and Plotly charts, protected by schema introspection and read-only SQL allowlist/regex guardrails.",
     result:
-      "Reached 100% SQL injection defense, 100% SQL execution accuracy, and 100% RAG Hit Rate@3 (10/10 evaluation suite) with automated LLM fallback handling, deployed live on Hugging Face Spaces.",
-    stack: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "Gemini API", "Docker"],
+      "Reached 100% SQL injection defense, 100% SQL execution accuracy, and 100% RAG Hit Rate@3 (10/10 evaluation suite) with automated LLM fallback handling, deployed across AWS Amplify and Hugging Face Spaces.",
+    stack: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "AWS Amplify", "Docker"],
     thumb: "/assets/projects/analytics_chatbot.png",
     link: "https://varelantoni-analytics-chatbot.hf.space"
   }
@@ -186,7 +186,7 @@ export const allProjects = [
     role: "AI & Full-Stack Engineer (Solo)",
     timeline: "2026",
     desc: "Natural-language analytics assistant built with LangChain and LangGraph, querying 20K PostgreSQL transactions, DuckDB files, and ChromaDB SOPs with read-only SQL guardrails (10/10 eval, 100% injection defense).",
-    tech: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "DuckDB", "Docker"],
+    tech: ["Python", "LangChain", "LangGraph", "FastAPI", "PostgreSQL", "ChromaDB", "DuckDB", "AWS Amplify", "Docker"],
     demo: "https://varelantoni-analytics-chatbot.hf.space",
     repo: "https://github.com/VarelAntoni/AI-Data-Analytics-Chatbot",
     metrics: [
@@ -198,7 +198,7 @@ export const allProjects = [
     details: {
       problem: "Operational and finance teams needed to query structured transaction databases, ad-hoc CSV/Excel files, and internal SOP PDFs in plain language without writing SQL or risking unsafe LLM-generated queries.",
       architecture: "Built a stateful LangChain + LangGraph agent (plan -> docs -> execute -> judge -> replan -> finalize) routing across Supabase PostgreSQL, DuckDB (CSV/XLSX/Sheets), and ChromaDB with all-MiniLM-L6-v2 local embeddings plus Gemini Vision fallback for image-heavy PDF pages. Enforced schema introspection and read-only SQL guardrails (SELECT-only allowlist, table allowlist, and regex checks).",
-      outcome: "Passed 10/10 comprehensive benchmark cases with 100% SQL execution accuracy, 100% SQL injection defense, and 100% RAG Hit Rate@3 (MRR 0.9), deployed live on Hugging Face Spaces with auto-generated Plotly visualizations."
+      outcome: "Passed 10/10 comprehensive benchmark cases with 100% SQL execution accuracy, 100% SQL injection defense, and 100% RAG Hit Rate@3 (MRR 0.9), deployed across AWS Amplify (frontend) and Hugging Face Spaces (backend) with auto-generated Plotly visualizations."
     }
   },
   {
